@@ -5,6 +5,7 @@ export function initVoiceDemo({
   navigator = globalThis.navigator,
   fetch = globalThis.fetch,
   loadConversation,
+  getEhrContext = () => null,
   setInterval = globalThis.setInterval,
   clearInterval = globalThis.clearInterval,
   onWorkflowEvent = () => {},
@@ -101,7 +102,7 @@ function renderActions(result) {
   selectResultTab(result.autonomous && (result.autonomous.status === 'accepted' || result.support?.status !== 'accepted') ? 'auto' : 'support');
 }
 
-async function getSummary(activeRun, callReceipt) {
+async function getSummary(activeRun, callReceipt, { attempts = 15, intervalMs = 2000, waitingText = 'Preparing your summary…' } = {}) {
   onWorkflowEvent({ type: 'analyzing' });
   $('result-flow').hidden = false;
   $('demo-result').hidden = false;
@@ -109,8 +110,8 @@ async function getSummary(activeRun, callReceipt) {
   $('result-loading').hidden = false;
   $('demo-result').setAttribute('aria-busy', 'true');
   $('result-status').hidden = false;
-  $('result-status').textContent = 'Preparing your summary…';
-  for (let attempt = 0; attempt < 15; attempt++) {
+  $('result-status').textContent = waitingText;
+  for (let attempt = 0; attempt < attempts; attempt++) {
     if (run !== activeRun) return;
     try {
       const response = await fetch('/api/voice/result', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ receipt: callReceipt }), signal: AbortSignal.timeout(15000) });
@@ -130,7 +131,7 @@ async function getSummary(activeRun, callReceipt) {
         return;
       }
     } catch { break; }
-    await new Promise(resolve => setTimeout(resolve, 2000));
+    await new Promise(resolve => setTimeout(resolve, intervalMs));
   }
   if (run === activeRun) {
     $('demo-result').setAttribute('aria-busy', 'false');
@@ -155,6 +156,8 @@ function finish(activeRun) {
 
 async function start() {
   if (busy) return;
+  let ehr;
+  try { ehr = getEhrContext(); } catch (error) { showError(error.demoMessage || error.message); return; }
   if (!navigator.mediaDevices?.getUserMedia) { showError('Voice conversations need a browser with microphone support over a secure connection. Try a current version of Safari, Chrome, or Edge.'); onWorkflowEvent({ type: 'error' }); return; }
   const activeRun = ++run;
   receipt = null; connected = false; failure = false; muted = false; cancelled = false; voiceMode = 'listening';
@@ -163,22 +166,22 @@ async function start() {
   $('mute-voice').textContent = 'Mute mic'; $('mute-voice').setAttribute('aria-pressed', 'false');
   setBusy(true); status('Connecting…', 'connecting');
   onWorkflowEvent({ type: 'connecting' });
-  $('duration').textContent = 'Up to 2 minutes';
+  $('duration').textContent = 'Up to 3 minutes';
   $('voice-hint').hidden = false;
   $('voice-hint').textContent = 'Allow your microphone to begin.';
   try {
     const { Conversation } = await loadConversation();
     if (activeRun !== run || cancelled) return;
-    const response = await fetch('/api/voice/start', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ scenarioId: 'open' }), signal: AbortSignal.timeout(25000) });
+    const response = await fetch('/api/voice/start', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ scenarioId: 'open', ...(ehr ? { ehr } : {}) }), signal: AbortSignal.timeout(25000) });
     const body = await response.json().catch(() => ({}));
     if (activeRun !== run || cancelled) return;
-    if (!response.ok) { const error = new Error(body.error || 'Connection unavailable'); error.demoMessage = body.error; throw error; }
+    if (!response.ok) { const error = new Error(body.error || 'Connection unavailable'); error.demoMessage = body.message || body.error; throw error; }
     if (typeof body.signedUrl !== 'string' || !body.signedUrl || typeof body.receipt !== 'string' || !body.receipt) throw new Error('Invalid voice session response');
     receipt = body.receipt;
     const conversation = await Conversation.startSession({
       signedUrl: body.signedUrl,
       connectionType: 'websocket',
-      dynamicVariables: { scenario_id: body.scenarioId },
+      dynamicVariables: body.dynamicVariables || { scenario_id: body.scenarioId },
       userId: body.userId,
       onConversationCreated: conversation => {
         if (activeRun !== run || cancelled || !busy) void conversation.endSession();
@@ -192,8 +195,8 @@ async function start() {
         $('voice-hint').textContent = 'You can interrupt or end the call anytime.';
         timer = setInterval(() => {
           const seconds = Math.floor((Date.now() - startedAt) / 1000);
-          $('duration').textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')} / 2:00`;
-          if (seconds >= 120) void end();
+          $('duration').textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')} / 3:00`;
+          if (seconds >= 180) void end();
         }, 1000);
       },
       onModeChange: ({ mode }) => {
@@ -242,4 +245,12 @@ $('mute-voice').addEventListener('click', () => {
   status(muted ? 'Microphone muted' : 'Microphone unmuted', voiceMode);
 });
 window.addEventListener('pagehide', () => { void end(); });
+// A phone call ends on the visitor's phone, so the page waits for the analysis
+// (up to about five minutes: a three-minute call plus processing).
+function showPhoneSummary(callReceipt) {
+  if (busy || typeof callReceipt !== 'string' || !callReceipt) return;
+  const activeRun = ++run;
+  void getSummary(activeRun, callReceipt, { attempts: 100, intervalMs: 3000, waitingText: 'Your summary will appear here when the call ends…' });
+}
+return { showPhoneSummary };
 }

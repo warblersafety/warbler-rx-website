@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Warbler Health — Help patients stay in opioid treatment</title>
-  <meta name="description" content="AI conversations that uncover barriers to opioid treatment and turn agreed next steps into care requests.">
+  <title>Warbler Health — More time for addiction care</title>
+  <meta name="description" content="Autonomous patient outreach for addiction treatment clinics. Connect EHR signals to thoughtful calls, medication follow-up, and clear care-team handoffs.">
   <link rel="canonical" href="https://warbler-health.com/">
   <meta property="og:url" content="https://warbler-health.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Warbler Health">
-  <meta property="og:title" content="Warbler Health — Help patients stay in opioid treatment">
+  <meta property="og:title" content="Warbler Health — More time for addiction care">
   <meta property="og:description" content="Personalized support between visits, designed to help more patients stay in opioid treatment.">
   <meta property="og:image" content="https://warbler-health.com/assets/warbler-share-retention-v1.png">
   <meta property="og:image:type" content="image/png">
@@ -17,42 +17,78 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Warbler Health — Help more patients stay in opioid treatment.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Warbler Health — Help patients stay in opioid treatment">
+  <meta name="twitter:title" content="Warbler Health — More time for addiction care">
   <meta name="twitter:description" content="Personalized support between visits, designed to help more patients stay in opioid treatment.">
   <meta name="twitter:image" content="https://warbler-health.com/assets/warbler-share-retention-v1.png">
   <meta name="twitter:image:alt" content="Warbler Health — Help more patients stay in opioid treatment.">
-  <meta name="theme-color" content="#FAF9F6">
+  <meta name="theme-color" content="#FFFFFF">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/warbler-favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/warbler-icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/warbler-apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/src/site.css">
 </head>
 <body>
 <a class="skip-link" href="#top">Skip to content</a>
 <header class="site-header page-width">
-  <a class="wordmark" href="#top" aria-label="Warbler Health home"><img src="/assets/warbler-logo.png" width="40" height="40" alt=""><span>Warbler Health</span></a>
-  <nav aria-label="Main navigation"><a href="#workflow">How it works</a><a href="#guardrails">Safety</a><a class="demo-booking pill" href="https://calendar.app.google/dAj1Fv4UhSUbFGfz8"><span>Book a demo</span><span class="demo-portraits" aria-hidden="true"><img class="demo-founder" src="/assets/founder.jpg" alt="" width="72" height="72"><img class="demo-founder" src="/assets/demo-portrait.png" alt="" width="72" height="72"></span></a></nav>
+  <a class="wordmark" href="#top" aria-label="Warbler Health home"><img src="/assets/warbler-logo.png" width="34" height="34" alt=""><span>warbler<span class="wordmark-health"> health</span></span></a>
+  <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6H17M3 14H17" stroke="currentColor" stroke-width="1.5"/></svg></button><nav id="main-nav" aria-label="Main navigation"><a href="#how-it-works">How it works</a><a href="#demo">Try it live</a><a class="demo-booking pill" href="https://calendar.app.google/dAj1Fv4UhSUbFGfz8"><img class="demo-founder" src="/assets/founder.jpg" alt="" width="32" height="32"><span>Book a Demo</span><span aria-hidden="true">↗</span></a></nav>
 </header>
 <main id="top">
-  <section class="hero page-width" aria-labelledby="hero-title">
-    <div class="hero-intro">
-      <h1 id="hero-title">Help patients stay in<br class="desktop-break"> opioid treatment.</h1>
-      <p>Warbler is designed to check in between visits, listen for what’s in the way, and turn an agreed next step into work your team can act on.</p>
-    </div>
-    <div id="demo" class="hero-demo" aria-label="Try Warbler">
-      <div id="try-warbler" class="voice-panel">
-        <h2 class="sr-only">Voice demo</h2>
-        <div class="orb-wrap"><button class="orb" id="voice-orb" data-start-demo data-state="idle" aria-label="Talk to Warbler — start voice demo" aria-describedby="demo-disclosure"></button></div>
-        <div class="voice-status"><p id="voice-state" aria-hidden="true">Tap to speak</p><span id="connection-announcement" class="sr-only" role="status" aria-live="polite"></span><p id="voice-hint" hidden></p></div>
-        <div class="voice-controls"><button class="pill" id="start-voice" data-start-demo>Talk to Warbler <span aria-hidden="true">↗</span></button><button class="pill soft" id="mute-voice" hidden aria-pressed="false">Mute mic</button><button class="pill" id="end-voice" hidden>End conversation</button></div>
-        <p id="duration" class="mono duration">2 MIN DEMO</p>
-        <p id="demo-error" class="demo-error" role="alert" hidden></p>
-        <p id="demo-disclosure" class="disclosure">A two-minute AI role-play. Use fictional details.<br>No medical care or staff contact. <a href="#privacy-policy" data-policy="privacy-policy">Privacy</a> · <a href="#terms" data-policy="terms">Usage limits</a></p>
+  <section class="hero page-width" aria-labelledby="hero-title"><div class="hero-copy">
+    <h1 id="hero-title">A fraction of people who start opioid treatment finish it.<br class="desktop-break"> <span>We're changing that.</span></h1>
+
+    <div class="hero-actions"><a class="demo-booking pill" href="https://calendar.app.google/dAj1Fv4UhSUbFGfz8"><img class="demo-founder" src="/assets/founder.jpg" alt="" width="32" height="32"><span>Book a Demo</span><span aria-hidden="true">↗</span></a></div>
+  </div>
+  </section>
+  <section class="intro-statement page-width"><p>Warbler flags patients at risk of leaving treatment and calls them for you. It finds out what’s going wrong and gives guidance your team has already approved, all on one call.</p></section>
+  <section class="ehr-demo page-width" id="demo" aria-labelledby="ehr-demo-title">
+    <div class="ehr-demo-heading" id="how-it-works"><div><h2 id="ehr-demo-title">Hear our voice agent in action and role play any scenario.</h2></div></div>
+    <div class="ehr-demo-grid">
+      <form id="mock-ehr-form" class="ehr-editor" autocomplete="off">
+        <div class="ehr-editor-heading"><div><span class="ehr-step">01</span><h3>Mock patient record</h3></div><span class="ehr-demo-badge">Fictional record</span></div>
+        <div class="ehr-record-tools"><p>Start with a generated patient or a blank record.</p><div class="ehr-record-actions"><button id="ehr-generate" class="ehr-generate" type="button">Generate patient</button><button id="ehr-create" class="ehr-create" type="button">Create my own</button></div></div>
+        <fieldset id="ehr-fields">
+          <div class="ehr-fields-grid">
+            <label>Patient name<input id="ehr-patient-name" name="patientName" value="Alex Morgan" maxlength="60" required autocomplete="off"></label>
+            <label>Reason for outreach<select id="ehr-reason" name="reason"><option value="missed_visit">Missed visit</option><option value="medication_access">Medication access</option><option value="appointment_followup">Appointment follow-up</option><option value="returning_to_care">Returning to care</option></select></label>
+            <label class="ehr-wide">Medication / treatment<input id="ehr-medication" name="medication" value="Buprenorphine treatment" maxlength="100" placeholder="Fictional treatment context"></label>
+            <label>Recent visits<input id="ehr-last-visit" name="lastVisit" value="Missed the last two visits" maxlength="80"></label>
+            <label>Next appointment<input id="ehr-next-appointment" name="nextAppointment" value="Tuesday at 10:00 a.m." maxlength="80"></label>
+            <label>Clinic name<input id="ehr-clinic-name" name="clinicName" value="Warbler Health" maxlength="60" placeholder="Your clinic" autocomplete="off"><span class="ehr-field-hint">Warbler calls on behalf of this clinic.</span></label>
+            <label>Call language<select id="ehr-language" name="language"><option value="en">English</option><option value="es">Spanish · Español</option></select></label>
+            <label class="ehr-wide">Care-team notes<textarea id="ehr-notes" name="notes" maxlength="500" rows="4">Alex's usual ride fell through. They prefer afternoon appointments and want help exploring transportation options.</textarea><span class="ehr-field-hint">Add context you want the agent to know. No real patient information.</span></label>
+          </div>
+        </fieldset>
+        <div class="ehr-editor-footer"><span id="ehr-record-state" role="status">Ready for your conversation</span><button id="ehr-reset" type="button">Reset example</button></div>
+      </form>
+      <div class="ehr-conversation">
+        <div class="ehr-conversation-heading"><span class="ehr-step">02</span><h3>Choose how to talk</h3></div>
+        <div class="ehr-modes" role="tablist" aria-label="Conversation channel"><button type="button" id="phone-mode-tab" role="tab" aria-selected="true" aria-controls="phone-mode">Call my phone</button><button type="button" id="browser-mode-tab" role="tab" aria-selected="false" aria-controls="browser-mode" tabindex="-1">In this browser</button></div>
+        <div id="phone-mode" role="tabpanel" aria-labelledby="phone-mode-tab" tabindex="0">
+          <form id="phone-demo-form" class="phone-demo-form">
+            <fieldset id="phone-fields" disabled>
+              <label>Your phone number (US or Canada)<input id="demo-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+1 415 555 0123" maxlength="20" required><span class="ehr-field-hint">Include +1. Use a number you control.</span></label>
+              <label class="phone-consent"><input id="phone-consent" type="checkbox" required><span id="phone-consent-copy">I control this number and agree to one AI-generated demo call when I press “Call me.”</span></label>
+              <button id="send-phone-code" class="pill soft" type="button" hidden>Send verification code</button>
+              <div id="phone-code-step" hidden><label>Verification code<input id="phone-code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{4,10}" maxlength="10" placeholder="Enter code"></label><button id="verify-phone-code" class="pill soft" type="button">Verify number</button></div>
+              <button id="call-phone" class="pill" type="submit" disabled>Call me <span aria-hidden="true">↗</span></button>
+            </fieldset>
+            <p id="phone-status" role="status" aria-live="polite"></p><p id="phone-error" class="demo-error" role="alert" hidden></p>
+          </form>
+        </div>
+        <div id="browser-mode" role="tabpanel" aria-labelledby="browser-mode-tab" tabindex="0" hidden>
+          <div id="try-warbler" class="ehr-voice-panel">
+            <div class="ehr-voice-symbol"><button class="orb" id="voice-orb" data-start-demo data-state="idle" aria-label="Talk to Warbler — start voice demo" aria-describedby="demo-disclosure"><svg width="54" height="48" viewBox="0 0 80 70" aria-hidden="true"><path d="M8 30V40 M18 20V50 M29 9V61 M40 23V47 M51 16V54 M62 26V44 M72 31V39" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></button></div>
+            <h4>Talk through your scenario.</h4><p class="ehr-channel-description">Play the patient. Warbler will use the record on the left to guide the conversation.</p>
+            <div class="voice-status"><p id="voice-state" aria-hidden="true">Ready when you are</p><span id="connection-announcement" class="sr-only" role="status" aria-live="polite"></span><p id="voice-hint" hidden></p></div>
+            <div class="voice-controls"><button class="pill" id="start-voice" data-start-demo>Start conversation <span aria-hidden="true">↗</span></button><button class="pill soft" id="mute-voice" hidden aria-pressed="false">Mute mic</button><button class="pill" id="end-voice" hidden>End conversation</button></div>
+            <p id="duration" class="duration">Up to 3 minutes · Microphone required</p>
+            <p id="browser-phone-wait" class="ehr-channel-description" role="status" hidden></p><p id="demo-error" class="demo-error" role="alert" hidden></p>
+          </div>
+        </div>
+        <p id="demo-disclosure" class="ehr-demo-disclosure">AI demo with fictional details. No medical care or real care-team actions.<br><a href="#privacy-policy" data-policy="privacy-policy">Privacy</a> · <a href="#terms" data-policy="terms">Usage limits</a></p>
       </div>
-      <section id="workflow" aria-labelledby="workflow-title">
+    </div>
+    <div class="ehr-after-call"><details id="workflow-details" class="workflow-details"><summary>See what happens after a call <span aria-hidden="true">+</span></summary><section id="workflow" aria-labelledby="workflow-title">
         <div id="workflow-panel" class="workflow-panel">
           <div class="workflow-heading"><h2 id="workflow-title">From one call to one clear task</h2><span id="workflow-mode-label" class="workflow-mode-label">Example</span></div>
           <div class="workflow-toolbar">
@@ -66,7 +102,8 @@
           <span id="workflow-announcement" class="sr-only" role="status" aria-live="polite"></span>
         </div>
       </section>
-          <details id="conversation-details" class="conversation-details" hidden>
+</details>
+<details id="conversation-details" class="conversation-details" hidden>
       <summary>Conversation details</summary>
       <div id="result-flow" class="result-flow" hidden>
         <div class="analysis-aura" aria-hidden="true"></div>
@@ -108,56 +145,22 @@
           </div>
         </div>
       </div>
-    </details>
-
-
-    </div>
+    </details></div>
   </section>
-  <section class="retention-section" aria-labelledby="retention-title">
-    <div class="page-width section-grid">
-      <div class="section-copy"><h2 id="retention-title">Starting is only<br>the beginning.</h2><p>A new shift. A ride that falls through. A week that gets away from you. A small obstacle can make it harder to stay in treatment. Those are the moments Warbler is built for.</p></div>
-      <div class="retention-chart">      <svg viewBox="0 0 540 290" style="width:100%;height:auto;display:block;overflow:visible" role="img" aria-label="Median same-program retention: 61.2% at 30 days, 41.5% at 90 days, and 27.5% at 180 days. Eligible episodes differ by follow-up period.">
-        <g stroke="#DAD7CF" stroke-width="1">
-          <line x1="40" y1="20" x2="510" y2="20"></line>
-          <line x1="40" y1="77.5" x2="510" y2="77.5"></line>
-          <line x1="40" y1="135" x2="510" y2="135"></line>
-          <line x1="40" y1="192.5" x2="510" y2="192.5"></line>
-        </g>
-        <line x1="40" y1="250" x2="510" y2="250" stroke="#1B2433" stroke-width="1"></line>
-        <g font-family="IBM Plex Mono, monospace" font-size="12" fill="#556074" text-anchor="end">
-          <text x="30" y="24">100%</text><text x="30" y="81.5">75%</text><text x="30" y="139">50%</text><text x="30" y="196.5">25%</text><text x="30" y="254">0</text>
-        </g>
-        <g font-family="IBM Plex Mono, monospace" font-size="12" fill="#556074" text-anchor="middle">
-          <text x="40" y="272">Start</text><text x="116.7" y="272">30 days</text><text x="270" y="272">90 days</text><text x="500" y="272">180 days</text>
-        </g>
-        <path d="M40,20 L116.7,109.2 L270,154.6 L500,186.75 L500,250 L40,250 Z" fill="#1B2433" fill-opacity="0.07"></path>
-        <path d="M40,20 L116.7,109.2 L270,154.6 L500,186.75" fill="none" stroke="#1B2433" stroke-width="2.5" stroke-linejoin="round"></path>
-        <path d="M40,20 L116.7,109.2" fill="none" stroke="#F2C230" stroke-width="5" stroke-linecap="round" stroke-opacity="0.9"></path>
-        <circle cx="40" cy="20" r="4.5" fill="#1B2433"></circle>
-        <circle cx="116.7" cy="109.2" r="5" fill="#FAF9F6" stroke="#1B2433" stroke-width="2.5"></circle>
-        <circle cx="270" cy="154.6" r="5" fill="#FAF9F6" stroke="#1B2433" stroke-width="2.5"></circle>
-        <circle cx="500" cy="186.75" r="5" fill="#FAF9F6" stroke="#1B2433" stroke-width="2.5"></circle>
-        <g font-family="Source Serif 4, serif" font-size="22" fill="#1B2433">
-          <text x="128" y="104">61.2%</text><text x="281" y="149">41.5%</text><text x="500" y="172" text-anchor="end">27.5%</text>
-        </g>
-        <text x="86" y="52" font-family="Public Sans, sans-serif" font-size="13" fill="#1B2433" font-weight="600">61.2% retained at 30 days</text>
-      </svg>
-<p class="study-source">Median same-program retention, Medicaid episodes at U.S. opioid treatment programs, 2023. <a href="https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2844211" target="_blank" rel="noopener noreferrer">DeLisle et al., 2026</a>. Published research, not Warbler results.</p><details class="study-details"><summary>About these numbers</summary><p>These are program-level medians, with different eligible episode populations at each follow-up period; the connecting line is a visual guide. Episodes began July 2022–June 2023. Fifteen days without services counted as discontinuation. Transfers may count as nonretention. The figures do not measure treatment completion or Warbler’s effectiveness.</p></details></div>
+  <section class="value-section" id="evidence" aria-labelledby="value-title"><div class="page-width">
+    <div class="value-heading"><h2 id="value-title">Significant revenue is lost when a patient leaves treatment.</h2></div>
+    <div class="value-grid">
+      <div class="revenue-evidence"><p class="metric-label">One customer’s estimate</p><p class="revenue-number"><span>up to</span> $70,000</p><p class="metric-caption">lost when one patient leaves care.</p><p class="estimate-note">Potential lost revenue. Actual impact varies by clinic.</p></div>
+      <div class="retention-evidence"><p class="metric-label">Retention rates from a recent study.</p><div class="retention-numbers" aria-label="Median same-program retention"><div class="retention-row"><span>30 days</span><div class="retention-track"><div style="width:61.2%"></div></div><strong>61.2%</strong></div><div class="retention-row"><span>90 days</span><div class="retention-track"><div style="width:41.5%"></div></div><strong>41.5%</strong></div><div class="retention-row"><span>180 days</span><div class="retention-track"><div style="width:27.5%"></div></div><strong>27.5%</strong></div></div><p class="study-source">Median same-program retention in U.S. opioid treatment programs.<br>Published research, not Warbler results. <a href="https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2844211" target="_blank" rel="noopener noreferrer">DeLisle et al., 2026 ↗</a></p><details class="study-details"><summary>About the data</summary><p>Medicaid episodes at U.S. opioid treatment programs, 2023. These are program-level medians, with different eligible episode populations at each follow-up period. Episodes began July 2022–June 2023. Fifteen days without services counted as discontinuation. Transfers may count as nonretention. The figures do not measure treatment completion or Warbler’s effectiveness.</p></details></div>
     </div>
-  </section>
-  <section id="guardrails" class="guardrails-section" aria-labelledby="guardrails-title">
-    <div class="page-width section-grid">
-      <div class="section-copy"><h2 id="guardrails-title">What Warbler won’t do.</h2><p>Patients in early recovery have heard enough judgment. Warbler is designed to sound like the most patient person on your staff — and to know when to hand off.</p></div>
-      <dl class="guardrails-list"><div><dt>Give medical advice</dt><dd>Dosing and medication questions belong with a nurse or prescriber.</dd></div><div><dt>Shame or lecture</dt><dd>Person-first language, without blame or guilt about missed visits.</dd></div><div><dt>Act without consent</dt><dd>A demo care request requires the patient’s agreement to staff follow-up.</dd></div><div><dt>Handle a crisis alone</dt><dd>Urgent concerns need immediate human help. This demo cannot arrange emergency care.</dd></div></dl>
-    </div>
-  </section>
-  <section class="closing-section page-width" aria-labelledby="closing-title"><h2 id="closing-title">Help more patients keep going.</h2><p>Explore a pilot for your opioid treatment program, with measures for retention, follow-up outcomes, and staff workload.</p><div class="closing-actions"><a class="demo-booking pill" href="https://calendar.app.google/dAj1Fv4UhSUbFGfz8"><span>Book a demo</span><span class="demo-portraits" aria-hidden="true"><img class="demo-founder" src="/assets/founder.jpg" alt="" width="72" height="72"><img class="demo-founder" src="/assets/demo-portrait.png" alt="" width="72" height="72"></span></a><a class="pill outline" href="mailto:noah@warbler-health.com">noah@warbler-health.com</a></div></section>
+  </div></section>
+  <section class="closing-section" aria-labelledby="closing-title"><h2 id="closing-title">We ensure that no patient slips through the cracks.</h2><div class="closing-actions"><div class="founder-intro"><img class="demo-founder" src="/assets/founder.jpg" alt="Noah, founder of Warbler Health" width="74" height="74"><span>Learn more through a quick chat with our founder.</span></div><a class="pill" href="https://calendar.app.google/dAj1Fv4UhSUbFGfz8"><span>Learn more</span><span aria-hidden="true">↗</span></a></div></section>
 </main>
-<footer class="site-footer"><div class="page-width"><p>© 2026 Warbler Health</p><nav aria-label="Legal"><a href="#privacy-policy" data-policy="privacy-policy">Privacy</a><a href="#terms" data-policy="terms">Terms</a><a href="#security-overview" data-policy="security-overview">Security</a></nav></div></footer>
-<dialog id="privacy-policy" aria-labelledby="privacy-title"><form method="dialog"><button class="dialog-close" aria-label="Close privacy information">×</button></form><h2 id="privacy-title">Your microphone &amp; privacy</h2><p>When you start the demo, your browser asks for microphone permission. A third party AI voice-to-text service processes your audio live. Audio recording storage is disabled; conversation text is retained for up to one day. Please use fictional details.</p><p>End the conversation to stop microphone access. A first-party security cookie and hashed browser and network identifiers enforce demo limits. A separate quota database stores only those hashes and start times, with up to ten recent starts; expired entries are removed when the next request arrives. People on the same network share its three-start allowance. Vercel retains ordinary website request logs.</p><p>Questions? <a href="mailto:noah@warbler-health.com">noah@warbler-health.com</a></p></dialog>
-<dialog id="terms" aria-labelledby="terms-title"><form method="dialog"><button class="dialog-close" aria-label="Close demo terms">×</button></form><h2 id="terms-title">A fictional conversation</h2><p>This website demo is an AI addiction-clinic role-play, not medical care. Try a missed visit, ride problem or concern about returning. Use fictional details. It cannot arrange refills, appointments or clinical follow-up, and it does not send texts or contact a clinician.</p><p>Sessions last up to two minutes. A rolling 24-hour window allows three starts per visitor and network, and ten starts across the website. A reserved start counts even if the connection fails. You can still explore the example workflows after reaching a limit. Discuss medication decisions with your pharmacist or prescribing clinician.</p></dialog>
+<footer class="site-footer page-width"><a class="wordmark" href="#top" aria-label="Warbler Health home"><img src="/assets/warbler-logo.png" width="28" height="28" alt=""><span>warbler<span class="wordmark-health"> health</span></span></a><span>© 2026 Warbler Health</span><nav aria-label="Legal"><a href="mailto:noah@warbler-health.com">Contact</a><a href="#privacy-policy" data-policy="privacy-policy">Privacy</a><a href="#terms" data-policy="terms">Terms</a><a href="#security-overview" data-policy="security-overview">Security</a></nav></footer>
+<dialog id="privacy-policy" aria-labelledby="privacy-title"><form method="dialog"><button class="dialog-close" aria-label="Close privacy information">×</button></form><h2 id="privacy-title">Your demo &amp; privacy</h2><p>Use fictional patient details. Your edited mock record is sent to ElevenLabs to personalize the demo. For phone calls, Twilio connects the AI call and may send a verification text when verification is enabled. Your number is used for this requested demo, not marketing.</p><p>For an in-browser conversation, your browser asks for microphone permission. End that conversation to stop microphone access. ElevenLabs processes the conversation audio for both demo modes. Audio recording storage is disabled; conversation text is retained for up to one day.</p><p>A first-party security cookie helps enforce demo limits. A separate quota database stores hashed browser, network and phone-recipient identifiers with start times, rather than raw phone numbers or mock records. Quota records may remain beyond the 24-hour usage window. People on the same network share its three-start allowance. Vercel retains ordinary website request logs.</p><p>Questions? <a href="mailto:noah@warbler-health.com">noah@warbler-health.com</a></p></dialog>
+<dialog id="terms" aria-labelledby="terms-title"><form method="dialog"><button class="dialog-close" aria-label="Close demo terms">×</button></form><h2 id="terms-title">A fictional conversation</h2><p>This website demo is an AI addiction-clinic role-play, not medical care. Try a missed visit, ride problem or concern about returning. Use fictional details. It cannot arrange refills, appointments or clinical follow-up, and it cannot contact a clinician. The phone option places the single demo call you request to a number you control. It may first send a verification text.</p><p>Sessions last up to three minutes. A rolling 24-hour window allows three starts per visitor and network, ten starts across the website, and one phone callback per recipient number. A reserved start counts even if the connection fails. You can still explore the example workflows after reaching a limit. Discuss medication decisions with your pharmacist or prescribing clinician.</p></dialog>
 <dialog id="security-overview" aria-labelledby="security-title"><form method="dialog"><button class="dialog-close" aria-label="Close security overview">×</button></form><h2 id="security-title">How this demo is protected</h2><p>Provider credentials stay on the server. Single-use voice-session links connect your browser to the configured agent. Shared usage counters reserve each start before a connection is allowed. If the counter cannot be checked, new calls pause until it is available.</p><p>Conversation summaries require a signed, expiring receipt. The website returns reviewed summary labels rather than transcripts. Audio recording storage is disabled, and conversation text is retained for up to one day.</p><p>This public demo is for fictional information. Production addiction treatment use requires separate agreements and readiness review; the demo does not establish HIPAA compliance.</p></dialog>
 
+
 <script type="module" src="/src/demo.js"></script>
-</body>
-</html>
+</body></html>
